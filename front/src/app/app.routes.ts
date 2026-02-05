@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+import { Routes } from "@angular/router";
 import { UnauthGuard } from "./guards/unauth.guard";
 import { AuthGuard } from "./guards/auth.guard";
 import { MeComponent } from "./components/me/me.component";
@@ -11,54 +11,52 @@ import { FormComponent } from "./pages/sessions/components/form/form.component";
 
 export const routes: Routes = [
   {
-    path: '',
-    pathMatch: 'full',
-    redirectTo: 'login',
+    path: "",
+    pathMatch: "full",
+    redirectTo: "login",
   },
   {
-    path: 'register',
+    path: "register",
     canActivate: [UnauthGuard],
-    component: RegisterComponent
+    component: RegisterComponent,
   },
   {
-    path: 'login',
+    path: "login",
     canActivate: [UnauthGuard],
-    component: LoginComponent
+    component: LoginComponent,
   },
   {
-    path: 'sessions',
+    path: "sessions",
     canActivate: [AuthGuard],
     children: [
       {
-        path: '',
+        path: "",
         component: ListComponent,
-        data: { title: 'Sessions' },
+        data: { title: "Sessions" },
       },
       {
-        path: 'detail/:id',
+        path: "detail/:id",
         component: DetailComponent,
-        data: { title: 'Sessions - detail' },
+        data: { title: "Sessions - detail" },
       },
       {
-        path: 'create',
+        path: "create",
         component: FormComponent,
-        data: { title: 'Sessions - create' },
+        data: { title: "Sessions - create" },
       },
 
       {
-        path: 'update/:id',
+        path: "update/:id",
         component: FormComponent,
-        data: { title: 'Sessions - update' },
+        data: { title: "Sessions - update" },
       },
-      ]
+    ],
   },
   {
-    path: 'me',
+    path: "me",
     canActivate: [AuthGuard],
-    component: MeComponent
+    component: MeComponent,
   },
-  { path: '404', component: NotFoundComponent },
-  { path: '**', redirectTo: '404' },
+  { path: "404", component: NotFoundComponent },
+  { path: "**", redirectTo: "404" },
 ];
-
-

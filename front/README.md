@@ -20,7 +20,6 @@ Launch Front-end:
 
 > npm run start;
 
-
 ### Test
 
 #### E2E

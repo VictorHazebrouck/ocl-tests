@@ -1,9 +1,9 @@
-import { TestBed } from '@angular/core/testing';
-import { expect } from '@jest/globals';
+import { TestBed } from "@angular/core/testing";
+import { expect } from "@jest/globals";
 
-import { SessionService } from './session.service';
+import { SessionService } from "./session.service";
 
-describe('SessionService', () => {
+describe("SessionService", () => {
   let service: SessionService;
 
   beforeEach(() => {
@@ -11,7 +11,7 @@ describe('SessionService', () => {
     service = TestBed.inject(SessionService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });
