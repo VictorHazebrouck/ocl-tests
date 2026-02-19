@@ -19,7 +19,6 @@ public class SessionService {
     private final UserRepository userRepository;
 
     public Session create(Session session) {
-        // @TODO: SAVES THE SESSION WITH DUPLICATE IDS
         return this.sessionRepository.save(session);
     }
 

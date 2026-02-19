@@ -46,6 +46,7 @@ export class FormComponent implements OnInit {
   }
 
   public submit(): void {
+    // @TODO: VALIDATE REQUEST
     const session = this.sessionForm?.value as Session;
 
     if (!this.onUpdate) {

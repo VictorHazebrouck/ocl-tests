@@ -24,7 +24,8 @@ export class SessionApiService {
   }
 
   public create(session: Session): Observable<Session> {
-    return this.httpClient.post<Session>(this.pathService, session);
+    const { id, ...sessionNoId } = session;
+    return this.httpClient.post<Session>(this.pathService, sessionNoId);
   }
 
   public update(id: string, session: Session): Observable<Session> {

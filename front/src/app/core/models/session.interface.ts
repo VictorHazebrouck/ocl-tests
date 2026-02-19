@@ -1,5 +1,5 @@
 export interface Session {
-  id?: number;
+  id?: number; // @TODO, CREATE PROPER VARATION WITH OR WITHOUT ID
   name: string;
   description: string;
   date: Date;

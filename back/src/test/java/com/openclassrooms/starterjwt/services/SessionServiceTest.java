@@ -128,6 +128,16 @@ class SessionServiceTest {
     }
 
     @Test
+    void shouldThrowNotFoundWhenNull() {
+        when(sessionRepository.findById(1L)).thenReturn(Optional.empty());
+        when(userRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() ->
+            sessionService.participate(1L, 1L)
+        ).isInstanceOf(NotFoundException.class);
+    }
+
+    @Test
     void shouldThrowBadRequestWhenUserAlreadyParticipates() {
         session.getUsers().add(user);
         when(sessionRepository.findById(1L)).thenReturn(Optional.of(session));
@@ -166,5 +176,13 @@ class SessionServiceTest {
         assertThatThrownBy(() ->
             sessionService.noLongerParticipate(1L, 1L)
         ).isInstanceOf(BadRequestException.class);
+    }
+
+    @Test
+    void shouldDeleteById() {
+        sessionService.delete(1L);
+
+        verify(sessionRepository, times(1)).deleteById(1L);
+        verifyNoMoreInteractions(sessionRepository);
     }
 }
