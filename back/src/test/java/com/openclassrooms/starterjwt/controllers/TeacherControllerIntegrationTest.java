@@ -18,8 +18,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest(classes = SpringBootSecurityJwtApplication.class)
-@ExtendWith(SpringExtension.class)
+@SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class TeacherControllerIntegrationTest {
