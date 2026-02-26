@@ -1,22 +1,35 @@
 import { describe, beforeEach, afterEach, expect } from "@jest/globals";
 
-import { AuthGuard } from "./auth.guard";
+import { TestBed } from "@angular/core/testing";
 import { Router } from "@angular/router";
+import { AuthGuard } from "./auth.guard";
 import { SessionService } from "../core/service/session.service";
 
 describe("AuthGuard", () => {
   let guard: AuthGuard;
-
-  const mockRouter = {
-    navigate: jest.fn(),
-  };
-
-  const mockSessionService = {
-    isLogged: false,
-  };
+  let mockRouter: Router;
+  let mockSessionService: SessionService;
 
   beforeEach(() => {
-    guard = new AuthGuard(mockRouter as unknown as Router, mockSessionService as SessionService);
+    // Mock the Router
+    mockRouter = {
+      navigate: jest.fn(),
+    } as unknown as Router;
+
+    // Mock the SessionService
+    mockSessionService = {
+      isLogged: false,
+    } as unknown as SessionService;
+
+    TestBed.configureTestingModule({
+      providers: [
+        AuthGuard,
+        { provide: Router, useValue: mockRouter },
+        { provide: SessionService, useValue: mockSessionService },
+      ],
+    });
+
+    guard = TestBed.inject(AuthGuard);
   });
 
   afterEach(() => {
@@ -38,6 +51,7 @@ describe("AuthGuard", () => {
     const result = guard.canActivate();
 
     expect(result).toBe(false);
+    expect(mockRouter.navigate).toHaveBeenCalledTimes(1);
     expect(mockRouter.navigate).toHaveBeenCalledWith(["login"]);
   });
 });
