@@ -29,7 +29,6 @@ describe("DetailComponent", () => {
         MatSnackBarModule,
         ReactiveFormsModule,
       ],
-      // declarations: [DetailComponent],
       providers: [{ provide: SessionService, useValue: mockSessionService }],
     }).compileComponents();
     service = TestBed.inject(SessionService);

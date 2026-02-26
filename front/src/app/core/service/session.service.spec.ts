@@ -1,4 +1,4 @@
-import { describe, beforeEach, afterEach, expect } from "@jest/globals";
+import { describe, beforeEach, expect } from "@jest/globals";
 import { SessionService } from "./session.service";
 import { SessionInformation } from "../models/sessionInformation.interface";
 

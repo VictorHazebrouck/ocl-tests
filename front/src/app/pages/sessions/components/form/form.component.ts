@@ -50,13 +50,11 @@ export class FormComponent implements OnInit {
     const session = this.sessionForm?.value as Session;
 
     if (!this.onUpdate) {
-      this.sessionApiService
-        .create(session)
-        .subscribe((_: Session) => this.exitPage("Session created !"));
+      this.sessionApiService.create(session).subscribe(() => this.exitPage("Session created !"));
     } else {
       this.sessionApiService
         .update(this.id!, session)
-        .subscribe((_: Session) => this.exitPage("Session updated !"));
+        .subscribe(() => this.exitPage("Session updated !"));
     }
   }
 
