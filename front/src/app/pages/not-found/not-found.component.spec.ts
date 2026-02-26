@@ -9,7 +9,8 @@ describe("NotFoundComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [NotFoundComponent],
+      // declarations: [NotFoundComponent],
+      imports: [NotFoundComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NotFoundComponent);

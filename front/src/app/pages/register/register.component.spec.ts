@@ -16,8 +16,9 @@ describe("RegisterComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [RegisterComponent],
+      // declarations: [RegisterComponent],
       imports: [
+        RegisterComponent,
         BrowserAnimationsModule,
         HttpClientModule,
         ReactiveFormsModule,

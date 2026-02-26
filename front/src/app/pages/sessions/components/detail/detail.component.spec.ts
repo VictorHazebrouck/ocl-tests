@@ -22,8 +22,14 @@ describe("DetailComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterTestingModule, HttpClientModule, MatSnackBarModule, ReactiveFormsModule],
-      declarations: [DetailComponent],
+      imports: [
+        DetailComponent,
+        RouterTestingModule,
+        HttpClientModule,
+        MatSnackBarModule,
+        ReactiveFormsModule,
+      ],
+      // declarations: [DetailComponent],
       providers: [{ provide: SessionService, useValue: mockSessionService }],
     }).compileComponents();
     service = TestBed.inject(SessionService);

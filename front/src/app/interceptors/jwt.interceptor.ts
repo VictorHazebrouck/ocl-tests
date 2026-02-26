@@ -3,7 +3,7 @@ import { Observable } from "rxjs";
 import { SessionService } from "../core/service/session.service";
 import { inject } from "@angular/core";
 
-export function customJwtInterceptorFn(
+export function jwtInterceptor(
   request: HttpRequest<unknown>,
   next: HttpHandlerFn,
 ): Observable<HttpEvent<unknown>> {

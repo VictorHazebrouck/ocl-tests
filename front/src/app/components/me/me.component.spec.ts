@@ -1,3 +1,5 @@
+import { describe, beforeEach, afterEach, expect } from "@jest/globals";
+
 import { HttpClientModule } from "@angular/common/http";
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { MatCardModule } from "@angular/material/card";
@@ -19,10 +21,11 @@ describe("MeComponent", () => {
       id: 1,
     },
   };
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MeComponent],
       imports: [
+        MeComponent,
         MatSnackBarModule,
         HttpClientModule,
         MatCardModule,

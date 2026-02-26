@@ -28,6 +28,7 @@ describe("FormComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
+        FormComponent,
         RouterTestingModule,
         HttpClientModule,
         MatCardModule,
@@ -40,7 +41,7 @@ describe("FormComponent", () => {
         BrowserAnimationsModule,
       ],
       providers: [{ provide: SessionService, useValue: mockSessionService }, SessionApiService],
-      declarations: [FormComponent],
+      // declarations: [FormComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FormComponent);
