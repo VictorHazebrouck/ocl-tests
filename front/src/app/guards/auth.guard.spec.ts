@@ -5,16 +5,15 @@ import { Router } from "@angular/router";
 import { AuthGuard } from "./auth.guard";
 import { SessionService } from "../core/service/session.service";
 
+jest.mock("@angular/router");
+
 describe("AuthGuard", () => {
   let guard: AuthGuard;
-  let mockRouter: Router;
+  let mockRouter: jest.Mocked<Router>;
   let mockSessionService: SessionService;
 
   beforeEach(() => {
-    // Mock the Router
-    mockRouter = {
-      navigate: jest.fn(),
-    } as unknown as Router;
+    mockRouter = new Router() as jest.Mocked<Router>;
 
     // Mock the SessionService
     mockSessionService = {
