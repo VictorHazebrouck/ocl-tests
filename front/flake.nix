@@ -1,6 +1,9 @@
 {
   description = "Cypress support";
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
 
   outputs =
     {
@@ -13,13 +16,29 @@
     in
     {
       devShells.${system}.default = pkgs.mkShell rec {
-
-        nativeBuildInputs = [
-          pkgs.cypress
-        ];
-
         buildInputs = [
-          pkgs.cypress
+          pkgs.glib
+          pkgs.nss
+          pkgs.nspr
+          pkgs.dbus
+          pkgs.atk
+          pkgs.cups
+          pkgs.gtk3
+          pkgs.pango
+          pkgs.cairo
+          pkgs.glib
+          pkgs.libgbm
+          pkgs.expat
+          pkgs.alsa-lib
+
+          pkgs.libx11
+          pkgs.libxcb
+          pkgs.libxkbcommon
+          pkgs.libXcomposite
+          pkgs.libXdamage
+          pkgs.libXext
+          pkgs.libXfixes
+          pkgs.libXrandr
         ];
 
         LD_LIBRARY_PATH = "${pkgs.lib.makeLibraryPath buildInputs}";
