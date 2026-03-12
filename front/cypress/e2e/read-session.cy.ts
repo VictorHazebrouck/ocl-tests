@@ -7,7 +7,29 @@ describe("Read session spec", () => {
     cy.readSession();
 
     cy.url().should("include", "/sessions/detail/1");
-    // cy.url().should("include", "/sessions");
-    // cy.get("p").should("contain.text", mockSesstion.description);
+  });
+
+  it("Read session and go back", () => {
+    cy.login();
+    cy.createSession();
+    cy.readSession();
+
+    cy.get(
+      "body > app-root > div > div > app-detail > div > mat-card > mat-card-title > div > div:nth-child(1) > button",
+    ).click();
+
+    cy.url().should("include", "/sessions");
+  });
+
+  it("Read session and go back", () => {
+    cy.login();
+    cy.createSession();
+    cy.readSession();
+
+    cy.get(
+      "body > app-root > div > div > app-detail > div > mat-card > mat-card-title > div > div:nth-child(1) > button",
+    ).click();
+
+    cy.url().should("include", "/sessions");
   });
 });

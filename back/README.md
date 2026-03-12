@@ -133,3 +133,100 @@ Importez la collection Postman
 La documentation de Postman se trouve ici :
 
 https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#importing-data-into-postman
+
+## structrure
+
+```sh
+├── compose.yaml
+├── mvnw
+├── pictures
+│   ├── 1-docker-desktop.png
+│   └── 2-docker-desktop-bdd.png
+├── pom.xml
+├── postman
+│   └── yoga.postman_collection.json
+├── README.md
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── com
+│   │   │       └── openclassrooms
+│   │   │           └── starterjwt
+│   │   │               ├── configuration
+│   │   │               │   └── AppConfig.java
+│   │   │               ├── controllers
+│   │   │               │   ├── AuthController.java
+│   │   │               │   ├── SessionController.java
+│   │   │               │   ├── TeacherController.java
+│   │   │               │   └── UserController.java
+│   │   │               ├── dto
+│   │   │               │   ├── SessionDto.java
+│   │   │               │   ├── TeacherDto.java
+│   │   │               │   └── UserDto.java
+│   │   │               ├── exception
+│   │   │               │   ├── BadRequestException.java
+│   │   │               │   ├── GlobalExceptionHandler.java
+│   │   │               │   ├── NotFoundException.java
+│   │   │               │   └── UnauthorizedException.java
+│   │   │               ├── mapper
+│   │   │               │   ├── EntityMapper.java
+│   │   │               │   ├── SessionMapper.java
+│   │   │               │   ├── TeacherMapper.java
+│   │   │               │   └── UserMapper.java
+│   │   │               ├── models
+│   │   │               │   ├── Session.java
+│   │   │               │   ├── SessionParticipation.java
+│   │   │               │   ├── Teacher.java
+│   │   │               │   └── User.java
+│   │   │               ├── payload
+│   │   │               │   ├── request
+│   │   │               │   │   ├── LoginRequest.java
+│   │   │               │   │   └── SignupRequest.java
+│   │   │               │   └── response
+│   │   │               │       ├── JwtResponse.java
+│   │   │               │       └── MessageResponse.java
+│   │   │               ├── repository
+│   │   │               │   ├── SessionRepository.java
+│   │   │               │   ├── TeacherRepository.java
+│   │   │               │   └── UserRepository.java
+│   │   │               ├── security
+│   │   │               │   ├── jwt
+│   │   │               │   │   ├── AuthEntryPointJwt.java
+│   │   │               │   │   ├── AuthTokenFilter.java
+│   │   │               │   │   └── JwtUtils.java
+│   │   │               │   ├── services
+│   │   │               │   │   ├── UserDetailsImpl.java
+│   │   │               │   │   └── UserDetailsServiceImpl.java
+│   │   │               │   └── WebSecurityConfig.java
+│   │   │               ├── services
+│   │   │               │   ├── AuthService.java
+│   │   │               │   ├── SessionService.java
+│   │   │               │   ├── TeacherService.java
+│   │   │               │   └── UserService.java
+│   │   │               └── SpringBootSecurityJwtApplication.java
+│   │   └── resources
+│   │       ├── application.yml
+│   │       └── sql
+│   │           └── insert_user.sql
+│   └── test
+│       ├── java
+│       │   └── com
+│       │       └── openclassrooms
+│       │           └── starterjwt
+│       │               ├── controllers
+│       │               │   ├── AuthControllerIntegrationTest.java
+│       │               │   ├── SessionControllerIntegrationTest.java
+│       │               │   ├── TeacherControllerIntegrationTest.java
+│       │               │   └── UserControllerIntergrationTest.java
+│       │               ├── security
+│       │               │   └── SecurityConfigTest.java
+│       │               └── services
+│       │                   ├── AuthServiceTest.java
+│       │                   ├── SessionServiceTest.java
+│       │                   ├── TeacherServiceTest.java
+│       │                   └── UserServiceTest.java
+│       └── resources
+│           ├── application-test.yml
+│           └── sql
+│               └── insert_user.sql
+```

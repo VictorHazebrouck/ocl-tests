@@ -1,7 +1,6 @@
 import type { Session } from "src/app/core/models/session.interface";
-import { SessionInformation } from "src/app/core/models/sessionInformation.interface";
+import type { SessionInformation } from "src/app/core/models/sessionInformation.interface";
 import type { Teacher } from "src/app/core/models/teacher.interface";
-import { User } from "src/app/core/models/user.interface";
 
 export const mockTeacher: Teacher = {
   id: 1,
