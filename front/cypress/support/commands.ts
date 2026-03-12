@@ -1,4 +1,4 @@
-import { mockSesstion, mockTeacher } from "cypress/mocks/mocks";
+import { mockSesstion, mockTeacher, mockUser } from "cypress/mocks/mocks";
 
 declare global {
   namespace Cypress {
@@ -20,13 +20,7 @@ function login() {
   cy.visit("/login");
 
   cy.intercept("POST", "/api/auth/login", {
-    body: {
-      id: 1,
-      username: "userName",
-      firstName: "firstName",
-      lastName: "lastName",
-      admin: true,
-    },
+    body: mockUser,
   });
 
   cy.intercept(
@@ -64,7 +58,7 @@ function createSession() {
       url: "/api/session",
     },
     [mockSesstion],
-  ).as("teachers");
+  ).as("sessions");
 
   cy.get("button[routerlink=create]").click();
   cy.get("input[formControlName=name]").type(mockSesstion.name);
@@ -84,7 +78,7 @@ function readSession() {
       url: "api/session/1",
     },
     mockSesstion,
-  ).as("session");
+  ).as("session1");
 
   cy.get(
     "body > app-root > div > div > app-list > div > mat-card > div > mat-card > mat-card-actions > button:nth-child(1)",
@@ -98,7 +92,15 @@ function deleteSession() {
       url: "api/session/1",
     },
     mockSesstion,
-  ).as("session");
+  ).as("sessiondel");
+
+  cy.intercept(
+    {
+      method: "GET",
+      url: "/api/session",
+    },
+    [],
+  ).as("sessions");
 
   cy.get(
     "body > app-root > div > div > app-detail > div > mat-card > mat-card-title > div > div:nth-child(2) > button",

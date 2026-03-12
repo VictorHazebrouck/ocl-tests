@@ -1,7 +1,7 @@
 // import { mockSesstion } from "cypress/mocks/mocks";
 
-describe("Read session spec", () => {
-  it("Read session successful", () => {
+describe("Delete session spec", () => {
+  it("Delete session successful", () => {
     cy.login();
     cy.createSession();
     cy.readSession();
