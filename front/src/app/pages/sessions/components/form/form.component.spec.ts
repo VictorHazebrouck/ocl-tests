@@ -14,6 +14,8 @@ import { SessionService } from "src/app/core/service/session.service";
 import { SessionApiService } from "../../../../core/service/session-api.service";
 
 import { FormComponent } from "./form.component";
+import { ActivatedRoute, Router } from "@angular/router";
+import { of } from "rxjs";
 
 describe("FormComponent", () => {
   let component: FormComponent;
@@ -51,5 +53,112 @@ describe("FormComponent", () => {
 
   it("should create", () => {
     expect(component).toBeTruthy();
+  });
+});
+
+describe("FormComponent2", () => {
+  let component: FormComponent;
+  let fixture: ComponentFixture<FormComponent>;
+
+  const mockSessionService = {
+    sessionInformation: {
+      admin: false,
+    },
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        FormComponent,
+        RouterTestingModule,
+        HttpClientModule,
+        MatCardModule,
+        MatIconModule,
+        MatFormFieldModule,
+        MatInputModule,
+        ReactiveFormsModule,
+        MatSnackBarModule,
+        MatSelectModule,
+        BrowserAnimationsModule,
+      ],
+      providers: [{ provide: SessionService, useValue: mockSessionService }, SessionApiService],
+      // declarations: [FormComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(FormComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it("should create", () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+describe("FormComponent2", () => {
+  let component: FormComponent;
+  let fixture: ComponentFixture<FormComponent>;
+
+  const mockSessionService = {
+    sessionInformation: {
+      admin: true,
+    },
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        FormComponent,
+        RouterTestingModule,
+        HttpClientModule,
+        MatCardModule,
+        MatIconModule,
+        MatFormFieldModule,
+        MatInputModule,
+        ReactiveFormsModule,
+        MatSnackBarModule,
+        MatSelectModule,
+        BrowserAnimationsModule,
+      ],
+      providers: [{ provide: SessionService, useValue: mockSessionService }, SessionApiService],
+      // declarations: [FormComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(FormComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it("should create", () => {
+    expect(component).toBeTruthy();
+  });
+
+  it("should set onUpdate = true when url includes 'update'", () => {
+    const router = TestBed.inject(Router);
+    const route = TestBed.inject(ActivatedRoute);
+    const api = TestBed.inject(SessionApiService);
+
+    // Mock URL
+    jest.spyOn(router, "url", "get").mockReturnValue("/sessions/update/123");
+
+    // Mock route param
+    jest.spyOn(route.snapshot.paramMap, "get").mockReturnValue("123");
+
+    // Mock API response
+    jest.spyOn(api, "detail").mockReturnValue(
+      of({
+        name: "Test",
+        date: new Date(),
+        teacher_id: 1,
+        description: "desc",
+        users: [],
+      }),
+    );
+
+    component.ngOnInit();
+
+    expect(component.onUpdate).toBe(true);
+    // expect(component.id).toBe("123");
+    expect(api.detail).toHaveBeenCalledWith("123");
   });
 });

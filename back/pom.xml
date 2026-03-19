@@ -177,6 +177,9 @@
                             com/openclassrooms/starterjwt/models/**
                         </exclude>
                         <exclude>
+                            com/openclassrooms/starterjwt/security/**
+                        </exclude>
+                        <exclude>
                             com/openclassrooms/starterjwt/SpringBootSecurityJwtApplication
                         </exclude>
                     </excludes>

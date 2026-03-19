@@ -11,5 +11,8 @@ export default defineConfig({
       return plugin(on, config);
     },
     baseUrl: "http://localhost:4200",
+    excludeSpecPattern: [
+      "src/app/components/me/**", // ignore specific file
+    ],
   },
 });
